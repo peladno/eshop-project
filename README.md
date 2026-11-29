@@ -1,15 +1,26 @@
 # KOVA E-Commerce
 
-Full-stack e-commerce platform split cleanly into `client/` (React 19 + TypeScript + Tailwind CSS v4 + Zustand) and `server/` (Express + MongoDB + Passport + Socket.io).
+Full-stack TypeScript e-commerce platform split into `client/` (React 19 + Tailwind CSS v4 + Zustand) and `server/` (Express 5 + Supabase Postgres + MVC).
 
 ## Project Structure
 
-- `client/` — Frontend SPA built with Vite, React 19, TypeScript, Tailwind CSS v4 (Light & Dark themes), Zustand v5, React Hook Form + Zod, and custom skeleton/spinner loaders.
-- `server/` — Node.js / Express REST & WebSocket API backed by MongoDB and Mongoose.
+- `client/` — Frontend SPA built with Vite 6, React 19, TypeScript, Tailwind CSS v4 (Light & Dark themes), Zustand v5, React Hook Form + Zod, and custom skeleton/spinner loaders.
+- `server/` — TypeScript MVC REST & Socket.io server built with Express 5, `@supabase/supabase-js` v2, Zod validation, stateless JWT + `bcryptjs` authentication, EJS + Nodemailer notifications, and Vitest + Supertest integration tests.
 
 ## Getting Started
 
-### 1. Frontend (`client/`)
+### 1. Database & Backend (`server/`)
+
+1. Run [001_initial_schema.sql](server/supabase/migrations/001_initial_schema.sql) (and optional [seed.sql](server/supabase/seed.sql)) in your Supabase SQL Editor.
+2. Configure environment variables:
+   ```bash
+   cd server
+   cp .env.example .env
+   npm install
+   npm run dev
+   ```
+
+### 2. Frontend (`client/`)
 
 ```bash
 cd client
@@ -18,24 +29,15 @@ npm install
 npm run dev
 ```
 
-Or from the repository root:
+### Root Helper Scripts
 
 ```bash
 npm run dev:client
+npm run dev:server
+npm run typecheck
+npm run test:server
 npm run build
 ```
-
-### 2. Backend (`server/`)
-
-```bash
-cd server
-npm install
-npm start
-```
-
-## API Documentation
-
-[Postman Documentation](https://documenter.getpostman.com/view/21533137/2s8YerMs3d)
 
 ## Author
 
