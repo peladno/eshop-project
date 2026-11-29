@@ -1,59 +1,44 @@
-## About this project:
+# KOVA E-Commerce
 
-This project was focused on the backend, after that I used and modified a project from the frontend react course.
+Full-stack e-commerce platform split cleanly into `client/` (React 19 + TypeScript + Tailwind CSS v4 + Zustand) and `server/` (Express + MongoDB + Passport + Socket.io).
 
-Using Express and Node js I created a API server to use it on a ecommerce using Mongo DB as a database.
+## Project Structure
 
-## Deployment:
+- `client/` — Frontend SPA built with Vite, React 19, TypeScript, Tailwind CSS v4 (Light & Dark themes), Zustand v5, React Hook Form + Zod, and custom skeleton/spinner loaders.
+- `server/` — Node.js / Express REST & WebSocket API backed by MongoDB and Mongoose.
 
-To deploy this project run
+## Getting Started
+
+### 1. Frontend (`client/`)
 
 ```bash
-  git clone https://github.com/peladno/eshop-project.git
-  npm install
-  npm start
+cd client
+cp .env.example .env
+npm install
+npm run dev
 ```
 
-To deploy server 
+Or from the repository root:
+
 ```bash
-  npm start
+npm run dev:client
+npm run build
 ```
 
-## API documentation:
+### 2. Backend (`server/`)
 
-Made it on postman you can look or it in this link:
-[API](https://documenter.getpostman.com/view/21533137/2s8YerMs3d) 
+```bash
+cd server
+npm install
+npm start
+```
 
-## Libraries used on frontend:
+## API Documentation
 
-* React
-* Axios
-* Uiball Loader
-* Formik
-* Validator
-* Socket io
-* Materrial UI
-* React router dom
+[Postman Documentation](https://documenter.getpostman.com/view/21533137/2s8YerMs3d)
 
-## Libraries used on frontend:
+## Author
 
-* Bcrypt (Encrypt password).
-* Connect-mongo (Conecting server to database).
-* Cookie-parser (Set cookies).
-* Cors (Setting cors to server).
-* Dotenv (Set enviroment variables).
-* Ejs (Used for email views).
-* Express 
-* Express-session
-* Json web token (Setting token for each user).
-* Mongoose
-* Nodemailer (Set emails).
-* Passport (Autentication).
-* Socket io (Web sockets to use it on chat).
-* Winston (Set logs for warns, info or errors).
-
-## Author:
-
-* Github: [Peladno](https://github.com/peladno)
-* LinkedIN: [JavierP](https://www.linkedin.com/in/javier-perez-u/) 
-* Portfolio [Link](https://portfoliojavierperez.web.app/)
+- GitHub: [Peladno](https://github.com/peladno)
+- LinkedIn: [JavierP](https://www.linkedin.com/in/javier-perez-u/)
+- Portfolio: [Link](https://portfoliojavierperez.web.app/)

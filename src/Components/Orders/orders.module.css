@@ -1,7 +1,0 @@
-.orderContainer {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  flex-direction: column;
-  min-height: calc(85vh - 42px);
-}
