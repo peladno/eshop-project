@@ -10,6 +10,9 @@
     "build:server": "npm --prefix server run build",
     "typecheck": "npm --prefix client run typecheck && npm --prefix server run typecheck",
     "seed": "npm --prefix server run seed",
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "npm --prefix server run test:unit && npm --prefix client run test:unit",
+    "test:e2e": "npm --prefix server run test:e2e && npm --prefix client run test:e2e",
     "test:server": "npm --prefix server run test",
     "predeploy": "npm run build",
     "deploy": "firebase deploy"

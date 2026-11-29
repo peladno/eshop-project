@@ -12,10 +12,13 @@ export function SearchBar({ className = '' }: { className?: string }) {
     setValue(urlKeyword ?? '');
   }, [urlKeyword]);
 
-  // Global "/" shortcut to focus catalog search when not typing in an input
+  // Global "/" shortcut focuses only the currently visible SearchBar instance
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== '/') return;
+      const input = inputRef.current;
+      if (!input || input.offsetParent === null) return;
+
       const target = event.target as HTMLElement | null;
       if (
         target &&
@@ -27,7 +30,7 @@ export function SearchBar({ className = '' }: { className?: string }) {
         return;
       }
       event.preventDefault();
-      inputRef.current?.focus();
+      input.focus();
     };
 
     window.addEventListener('keydown', onKeyDown);
@@ -71,6 +74,9 @@ export function SearchBar({ className = '' }: { className?: string }) {
         aria-label="Search catalog"
         className="h-9 w-full rounded-md border border-hairline bg-subtle/60 pr-14 pl-9 text-sm text-ink placeholder:text-muted transition-colors focus:border-accent focus:bg-surface focus:outline-none"
       />
+      <button type="submit" tabIndex={-1} className="sr-only">
+        Search
+      </button>
       {value ? (
         <button
           type="button"

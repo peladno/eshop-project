@@ -10,6 +10,8 @@ client/dist/
 
 # testing
 coverage/
+client/playwright-report/
+client/test-results/
 
 # misc
 .DS_Store

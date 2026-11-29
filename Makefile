@@ -1,4 +1,4 @@
-.PHONY: help install dev client server seed test typecheck build clean
+.PHONY: help install dev client server seed test test-unit test-e2e typecheck build clean
 
 help: ## Show available Make commands
 	@echo "KOVA E-Commerce — Available commands:"
@@ -24,8 +24,15 @@ server: ## Start only the Express backend (:8080)
 seed: ## Seed sample catalog products into Supabase
 	npm --prefix server run seed
 
-test: ## Run backend Vitest + Supertest suite
-	npm --prefix server run test
+test: test-unit test-e2e ## Run all unit and end-to-end tests (server + client)
+
+test-unit: ## Run unit tests for both server and client
+	npm --prefix server run test:unit
+	npm --prefix client run test:unit
+
+test-e2e: ## Run end-to-end tests for server API and Playwright Chrome browser
+	npm --prefix server run test:e2e
+	npm --prefix client run test:e2e
 
 typecheck: ## Run TypeScript checks across client and server
 	npm --prefix client run typecheck
@@ -35,5 +42,5 @@ build: ## Build production bundles for client and server
 	npm --prefix client run build
 	npm --prefix server run build
 
-clean: ## Remove build artifacts (client/dist and server/dist)
-	rm -rf client/dist server/dist
+clean: ## Remove build and test artifacts
+	rm -rf client/dist server/dist client/playwright-report client/test-results
