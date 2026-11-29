@@ -1,25 +1,37 @@
-.PHONY: help install dev client server seed test test-unit test-e2e typecheck build clean
+.PHONY: help install dev prod dev-client dev-server prod-client prod-server seed test test-unit test-e2e typecheck build clean
 
 help: ## Show available Make commands
 	@echo "KOVA E-Commerce — Available commands:"
 	@echo ""
-	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
+	@grep -E '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
 
 install: ## Install dependencies for both client and server
 	npm --prefix server install
 	npm --prefix client install
 
-dev: ## Start both backend API (:8080) and frontend (:5173) together
+dev: ## Start full stack in DEVELOPMENT mode (local URLs: server :8080 + client :5173)
 	@trap 'kill 0' INT TERM; \
 	npm --prefix server run dev & \
 	npm --prefix client run dev & \
 	wait
 
-client: ## Start only the Vite frontend (:5173)
+prod: build ## Build & start full stack in PRODUCTION mode (real production URLs)
+	@trap 'kill 0' INT TERM; \
+	npm --prefix server run start & \
+	npm --prefix client run preview & \
+	wait
+
+dev-client: ## Start Vite frontend in development mode (targets VITE_API_URL_DEV)
 	npm --prefix client run dev
 
-server: ## Start only the Express backend (:8080)
+dev-server: ## Start Express backend in development mode (NODE_ENV=development, WEB_DEV)
 	npm --prefix server run dev
+
+prod-client: ## Build & serve frontend in production mode (targets VITE_API_URL_PROD)
+	npm --prefix client run prod
+
+prod-server: ## Build & start Express backend in production mode (NODE_ENV=production, WEB_PROD)
+	npm --prefix server run prod
 
 seed: ## Seed sample catalog products into Supabase
 	npm --prefix server run seed

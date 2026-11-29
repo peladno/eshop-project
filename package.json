@@ -6,7 +6,10 @@
     "dev": "npm --prefix client run dev",
     "dev:client": "npm --prefix client run dev",
     "dev:server": "npm --prefix server run dev",
-    "build": "npm --prefix client run build",
+    "prod:client": "npm --prefix client run prod",
+    "prod:server": "npm --prefix server run prod",
+    "build": "npm --prefix client run build && npm --prefix server run build",
+    "build:client": "npm --prefix client run build",
     "build:server": "npm --prefix server run build",
     "typecheck": "npm --prefix client run typecheck && npm --prefix server run typecheck",
     "seed": "npm --prefix server run seed",
@@ -14,7 +17,7 @@
     "test:unit": "npm --prefix server run test:unit && npm --prefix client run test:unit",
     "test:e2e": "npm --prefix server run test:e2e && npm --prefix client run test:e2e",
     "test:server": "npm --prefix server run test",
-    "predeploy": "npm run build",
+    "predeploy": "npm run build:client",
     "deploy": "firebase deploy"
   }
 }

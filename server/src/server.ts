@@ -23,9 +23,11 @@ function startWorker(): void {
   const app = createApp();
   const httpServer = createServer(app);
 
-  httpServer.listen(port, () => {
+  httpServer.listen(port, env.host, () => {
+    const publicAddress =
+      env.serverPublicUrl || `http://${env.host}:${port}`;
     logger.info(
-      `Server listening on port ${port} (mode: ${mode}, pid: ${process.pid})`
+      `Server [${env.nodeEnv}] listening on ${env.host}:${port} (${publicAddress}, mode: ${mode}, pid: ${process.pid})`
     );
   });
 

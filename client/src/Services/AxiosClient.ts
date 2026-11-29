@@ -1,7 +1,14 @@
 import axios, { type InternalAxiosRequestConfig } from 'axios';
 
-export const API_BASE_URL =
-  import.meta.env.VITE_API_URL || 'http://localhost:8080';
+const isProduction = import.meta.env.PROD;
+
+export const API_BASE_URL = isProduction
+  ? import.meta.env.VITE_API_URL_PROD ||
+    import.meta.env.VITE_API_URL ||
+    'http://localhost:8080'
+  : import.meta.env.VITE_API_URL_DEV ||
+    import.meta.env.VITE_API_URL ||
+    'http://localhost:8080';
 
 let getTokenFn: () => string | null = () => null;
 
