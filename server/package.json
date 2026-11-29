@@ -10,6 +10,7 @@
     "build": "tsc -p tsconfig.build.json",
     "start:prod": "node dist/server.js",
     "typecheck": "tsc --noEmit",
+    "seed": "tsx src/scripts/seed.ts",
     "test": "vitest run"
   },
   "dependencies": {
@@ -22,7 +23,6 @@
     "express": "^5.1.0",
     "jsonwebtoken": "^9.0.2",
     "nodemailer": "^7.0.3",
-    "socket.io": "^4.8.1",
     "winston": "^3.17.0",
     "zod": "^3.24.3"
   },

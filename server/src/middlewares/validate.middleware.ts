@@ -40,11 +40,6 @@ export const addCartItemSchema = z.object({
   count: z.coerce.number().int().min(1).default(1),
 });
 
-export const createMessageSchema = z.object({
-  from: z.string().trim().min(1, 'Sender id is required'),
-  body: z.string().trim().min(1, 'Message body is required').max(1000),
-});
-
 export function validateBody<T>(schema: ZodType<T>) {
   return (req: Request, res: Response, next: NextFunction): void => {
     const parsed = schema.safeParse(req.body);

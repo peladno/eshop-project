@@ -146,24 +146,6 @@ export interface Database {
         };
         Relationships: [];
       };
-      messages: {
-        Row: {
-          id: string;
-          sender_id: string;
-          body: string;
-          created_at: string;
-        };
-        Insert: {
-          id?: string;
-          sender_id: string;
-          body: string;
-          created_at?: string;
-        };
-        Update: {
-          body?: string;
-        };
-        Relationships: [];
-      };
     };
     Views: Record<string, never>;
     Functions: Record<string, never>;
@@ -178,4 +160,3 @@ export type CartRow = Database['public']['Tables']['carts']['Row'];
 export type CartItemRow = Database['public']['Tables']['cart_items']['Row'];
 export type OrderRow = Database['public']['Tables']['orders']['Row'];
 export type OrderItemRow = Database['public']['Tables']['order_items']['Row'];
-export type MessageRow = Database['public']['Tables']['messages']['Row'];

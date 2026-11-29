@@ -86,24 +86,13 @@ create table if not exists public.order_items (
 
 create index if not exists idx_order_items_order_id on public.order_items (order_id);
 
--- 7. Support Chat Messages
-create table if not exists public.messages (
-  id uuid primary key default gen_random_uuid(),
-  sender_id uuid not null references public.users (id) on delete cascade,
-  body text not null,
-  created_at timestamptz not null default now()
-);
-
-create index if not exists idx_messages_created_at on public.messages (created_at asc);
-
--- Enable Row Level Security (Express backend uses service_role key, which bypasses RLS)
+-- Enable Row Level Security (Express backend uses secret key, which bypasses RLS)
 alter table public.users enable row level security;
 alter table public.products enable row level security;
 alter table public.carts enable row level security;
 alter table public.cart_items enable row level security;
 alter table public.orders enable row level security;
 alter table public.order_items enable row level security;
-alter table public.messages enable row level security;
 
 drop policy if exists "Public can read products" on public.products;
 create policy "Public can read products"
@@ -111,3 +100,5 @@ create policy "Public can read products"
   for select
   to anon, authenticated
   using (true);
+
+notify pgrst, 'reload schema';

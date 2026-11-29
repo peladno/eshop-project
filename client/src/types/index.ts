@@ -102,12 +102,6 @@ export interface Order {
   products: OrderProductEntry[];
 }
 
-export interface ChatMessage {
-  _id?: string;
-  from: string;
-  body: string;
-}
-
 export type ThemeMode = 'light' | 'dark';
 
 export type ToastSeverity = 'success' | 'error' | 'info';

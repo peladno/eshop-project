@@ -60,13 +60,6 @@ export interface SerializedOrder {
   products: SerializedCartItem[];
 }
 
-export interface SerializedMessage {
-  _id: string;
-  from: string;
-  body: string;
-  createdAt: string;
-}
-
 export interface SignupInput {
   username: string;
   email: string;

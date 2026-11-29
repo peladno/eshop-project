@@ -1,57 +1,19 @@
--- Sample KOVA Catalog Seed Data
+-- Sample KOVA Catalog Seed Data (16 items across all 12 categories)
 insert into public.products (name, description, code, photo, price, stock, category)
 values
-  (
-    'Field Rangefinder Camera',
-    'Compact machined aluminum digital rangefinder with full-frame sensor and manual dials.',
-    1001,
-    'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80',
-    1290.00,
-    8,
-    'Cameras'
-  ),
-  (
-    'Studio Reference Headphones',
-    'Open-back planar magnetic headphones engineered for neutral acoustic monitoring.',
-    1002,
-    'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80',
-    340.00,
-    15,
-    'Headphones'
-  ),
-  (
-    'Anodized Task Lamp',
-    'Articulated desk luminaire in matte graphite aluminum with warm-to-cool dimmer.',
-    1003,
-    'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80',
-    185.00,
-    22,
-    'Home'
-  ),
-  (
-    'Ultralight Daypack 22L',
-    'Weatherproof ripstop commuter pack with suspended 16-inch laptop sleeve.',
-    1004,
-    'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80',
-    145.00,
-    19,
-    'Outdoor'
-  ),
-  (
-    'Precision Mechanical Keyboard',
-    'Low-profile 75 percent wireless mechanical keyboard with PBT keycaps.',
-    1005,
-    'https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=800&q=80',
-    210.00,
-    12,
-    'Accessories'
-  ),
-  (
-    'Industrial Design Monograph',
-    'Hardcover visual archive of functionalist household instruments from 1955 to 1995.',
-    1006,
-    'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=800&q=80',
-    68.00,
-    30,
-    'Books'
-  );
+  ('Field Rangefinder Camera', 'Compact machined aluminum digital rangefinder with full-frame CMOS sensor and tactile manual shutter dial.', 1001, 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80', 1290.00, 8, 'Cameras'),
+  ('35mm Prime Optical Lens', 'Fast f/1.8 aspherical glass lens with weather-sealed brass mount and linear manual focus ring.', 1002, 'https://images.unsplash.com/photo-1617005082133-548c4dd27f35?auto=format&fit=crop&w=900&q=80', 540.00, 11, 'Cameras'),
+  ('Studio Reference Headphones', 'Open-back planar magnetic headphones engineered for neutral acoustic monitoring and long studio sessions.', 1003, 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80', 340.00, 15, 'Headphones'),
+  ('Noise-Isolating Travel Earbuds', 'Compact wireless in-ear monitors with adaptive acoustic cancellation and 32-hour anodized charging case.', 1004, 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=900&q=80', 220.00, 24, 'Headphones'),
+  ('Workstation Laptop 14"', 'Unibody aluminum 14-inch portable workstation with matte anti-glare display and 18-hour battery.', 1005, 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=900&q=80', 1650.00, 6, 'Laptops'),
+  ('Portable DAC & Desktop Synthesizer', 'Pocket-sized digital audio converter and step sequencer housed in bead-blasted aluminum.', 1006, 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80', 295.00, 14, 'Electronics'),
+  ('Smart E-Ink Desk Clock', 'High-contrast paper-white e-ink desk instrument displaying time, barometric trend, and room humidity.', 1007, 'https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?auto=format&fit=crop&w=900&q=80', 135.00, 20, 'Electronics'),
+  ('Precision Mechanical Keyboard', 'Low-profile 75 percent wireless mechanical keyboard with dye-sublimated PBT keycaps and rotary encoder.', 1008, 'https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=900&q=80', 210.00, 12, 'Accessories'),
+  ('Anodized Task Lamp', 'Articulated desk luminaire in matte graphite aluminum with flicker-free warm-to-cool rotary dimmer.', 1009, 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=80', 185.00, 22, 'Home'),
+  ('Pour-Over Thermal Carafe Set', 'Double-walled borosilicate glass brewer and brushed stainless dripper for clean manual extraction.', 1010, 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=80', 92.00, 18, 'Home'),
+  ('Single-Origin Whole Bean Roast', 'Washed high-altitude Ethiopian whole bean coffee with crisp bergamot and toasted cacao notes, 500g.', 1011, 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=900&q=80', 28.00, 40, 'Food'),
+  ('Industrial Design Monograph', 'Hardcover visual archive of functionalist household instruments and product systems from 1955 to 1995.', 1012, 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=900&q=80', 68.00, 30, 'Books'),
+  ('Technical Ripstop Overshirt', 'Water-repellent Japanese nylon-cotton overshirt with concealed snap placket and utility chest pockets.', 1013, 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80', 165.00, 16, 'Clothes/Shoes'),
+  ('Botanical Cedar Hand Wash', 'Refillable amber glass apothecary wash formulated with cold-pressed cedarwood and hinoki oil, 500ml.', 1014, 'https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=900&q=80', 38.00, 35, 'Beauty/Health'),
+  ('Insulated Titanium Training Bottle', 'Ultralight 750ml brushed titanium hydration vessel with leakproof loop cap for gym and trail.', 1015, 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=900&q=80', 64.00, 27, 'Sports'),
+  ('Ultralight Daypack 22L', 'Weatherproof ripstop commuter and trail pack with suspended 16-inch laptop compartment.', 1016, 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80', 145.00, 19, 'Outdoor');

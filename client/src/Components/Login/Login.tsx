@@ -60,7 +60,7 @@ export function Login() {
       <div className="rounded-md border border-hairline bg-surface p-6 sm:p-8">
         <h1 className="font-display text-2xl font-bold text-ink">Sign in</h1>
         <p className="mt-1 text-sm text-muted">
-          Access your shopping bag, orders, and support chat.
+          Access your shopping bag and order history.
         </p>
 
         <form

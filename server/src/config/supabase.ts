@@ -6,14 +6,14 @@ let clientInstance: SupabaseClient<Database> | null = null;
 
 export function getSupabaseClient(): SupabaseClient<Database> {
   if (!clientInstance) {
-    if (!env.supabaseUrl || !env.supabaseServiceRoleKey) {
+    if (!env.supabaseUrl || !env.supabaseSecretKey) {
       throw new Error(
-        'Supabase client requires SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY'
+        'Supabase client requires SUPABASE_URL and SUPABASE_SECRET_KEY'
       );
     }
     clientInstance = createClient<Database>(
       env.supabaseUrl,
-      env.supabaseServiceRoleKey,
+      env.supabaseSecretKey,
       {
         auth: {
           persistSession: false,

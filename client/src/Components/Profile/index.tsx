@@ -91,11 +91,6 @@ export function Profile() {
               View order history
             </Button>
           </Link>
-          <Link to="/chat">
-            <Button variant="secondary" size="sm">
-              Open support chat
-            </Button>
-          </Link>
         </div>
       </section>
     </main>

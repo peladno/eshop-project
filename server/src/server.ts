@@ -2,16 +2,9 @@ import cluster from 'node:cluster';
 import { createServer } from 'node:http';
 import os from 'node:os';
 import { parseArgs } from 'node:util';
-import { Server as SocketServer } from 'socket.io';
 import createApp from './app.js';
 import { assertRequiredEnv, env } from './config/env.js';
 import logger from './logger/logger.js';
-import MessageModel from './models/message.model.js';
-
-interface IncomingSocketMessage {
-  from?: string;
-  body?: string;
-}
 
 assertRequiredEnv();
 
@@ -29,30 +22,6 @@ const mode = String(values.mode ?? 'FORK').toUpperCase();
 function startWorker(): void {
   const app = createApp();
   const httpServer = createServer(app);
-
-  const io = new SocketServer(httpServer, {
-    cors: {
-      origin: env.webOrigin,
-      credentials: true,
-    },
-  });
-
-  io.on('connection', (socket) => {
-    logger.info(`Socket connected: ${socket.id}`);
-
-    socket.on('message', async (payload: IncomingSocketMessage) => {
-      if (!payload?.from || !payload?.body) return;
-      try {
-        await MessageModel.create(payload.from, payload.body);
-        socket.broadcast.emit('message', {
-          from: payload.from,
-          body: payload.body,
-        });
-      } catch (err) {
-        logger.error(`Failed to persist socket message: ${String(err)}`);
-      }
-    });
-  });
 
   httpServer.listen(port, () => {
     logger.info(

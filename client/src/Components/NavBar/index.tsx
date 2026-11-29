@@ -4,7 +4,6 @@ import {
   ChevronDown,
   LogOut,
   Menu,
-  MessageSquare,
   Moon,
   Package,
   ShieldCheck,
@@ -189,15 +188,6 @@ export function NavBar() {
                   >
                     <Package className="h-4 w-4 text-muted" />
                     Orders
-                  </Link>
-                  <Link
-                    to="/chat"
-                    role="menuitem"
-                    onClick={() => setUserMenuOpen(false)}
-                    className="flex items-center gap-2.5 px-3.5 py-2 text-sm text-ink hover:bg-subtle"
-                  >
-                    <MessageSquare className="h-4 w-4 text-muted" />
-                    Support chat
                   </Link>
                   {isAdmin ? (
                     <Link

@@ -3,7 +3,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import createApp from '../src/app.js';
 import { signUserToken } from '../src/middlewares/auth.middleware.js';
 import CartModel from '../src/models/cart.model.js';
-import MessageModel from '../src/models/message.model.js';
 import OrderModel from '../src/models/order.model.js';
 import ProductModel from '../src/models/product.model.js';
 import UserModel from '../src/models/user.model.js';
@@ -232,7 +231,7 @@ describe('KOVA Express 5 + Supabase MVC API', () => {
     });
   });
 
-  describe('Cart, Orders & Messages', () => {
+  describe('Cart & Orders', () => {
     const populatedCart: SerializedCart = {
       _id: CART_ID,
       timeStamp: '11/29/2026, 9:05:00 PM',
@@ -275,26 +274,6 @@ describe('KOVA Express 5 + Supabase MVC API', () => {
         .set('Authorization', `Bearer ${userToken}`);
       expect(ordersRes.status).toBe(200);
       expect(ordersRes.body).toHaveLength(1);
-    });
-
-    it('persists and retrieves chat messages via HTTP endpoints', async () => {
-      const sampleMsg = {
-        _id: '66666666-6666-4666-8666-666666666666',
-        from: USER_ID,
-        body: 'Hello support!',
-        createdAt: new Date().toISOString(),
-      };
-      vi.spyOn(MessageModel, 'create').mockResolvedValue(sampleMsg);
-      vi.spyOn(MessageModel, 'findAll').mockResolvedValue([sampleMsg]);
-
-      const postRes = await request(app)
-        .post('/messages/addMessages')
-        .send({ from: USER_ID, body: 'Hello support!' });
-      expect(postRes.status).toBe(201);
-
-      const getLegacyRes = await request(app).get('/messages/getMesssages');
-      expect(getLegacyRes.status).toBe(200);
-      expect(getLegacyRes.body).toHaveLength(1);
     });
   });
 });

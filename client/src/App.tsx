@@ -17,7 +17,6 @@ const Login = lazy(() => import('./Components/Login/Login'));
 const Signup = lazy(() => import('./Components/Signup/SignUp'));
 const Profile = lazy(() => import('./Components/Profile'));
 const Orders = lazy(() => import('./Components/Orders'));
-const ChatContainer = lazy(() => import('./Components/ChatContainer'));
 const AdminPage = lazy(() => import('./Components/AdminPage'));
 const ItemEditContainer = lazy(() => import('./Components/ItemEditContainer'));
 const Error404 = lazy(() => import('./Components/Error404'));
@@ -78,16 +77,6 @@ export default function App() {
                 path="/orders"
                 element={
                   isAuthenticated ? <Orders /> : <Navigate to="/login" replace />
-                }
-              />
-              <Route
-                path="/chat"
-                element={
-                  isAuthenticated ? (
-                    <ChatContainer />
-                  ) : (
-                    <Navigate to="/login" replace />
-                  )
                 }
               />
 

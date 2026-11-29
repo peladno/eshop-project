@@ -5,7 +5,7 @@ Full-stack TypeScript e-commerce platform split into `client/` (React 19 + Tailw
 ## Project Structure
 
 - `client/` — Frontend SPA built with Vite 6, React 19, TypeScript, Tailwind CSS v4 (Light & Dark themes), Zustand v5, React Hook Form + Zod, and custom skeleton/spinner loaders.
-- `server/` — TypeScript MVC REST & Socket.io server built with Express 5, `@supabase/supabase-js` v2, Zod validation, stateless JWT + `bcryptjs` authentication, EJS + Nodemailer notifications, and Vitest + Supertest integration tests.
+- `server/` — TypeScript MVC REST API built with Express 5, `@supabase/supabase-js` v2, Zod validation, stateless JWT + `bcryptjs` authentication, EJS + Nodemailer notifications, and Vitest + Supertest integration tests.
 
 ## Getting Started
 
@@ -29,14 +29,16 @@ npm install
 npm run dev
 ```
 
-### Root Helper Scripts
+### Quick Make Commands
 
 ```bash
-npm run dev:client
-npm run dev:server
-npm run typecheck
-npm run test:server
-npm run build
+make help        # List all commands
+make install     # Install server + client dependencies
+make dev         # Run both server (:8080) and client (:5173) together
+make seed        # Seed 16 sample products into Supabase
+make test        # Run server Vitest + Supertest suite
+make typecheck   # Type-check client + server
+make build       # Build client + server for production
 ```
 
 ## Author

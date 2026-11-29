@@ -7,7 +7,6 @@ import userRouter from './routers/user.router.js';
 import productsRouter from './routers/products.router.js';
 import cartRouter from './routers/cart.router.js';
 import orderRouter from './routers/order.router.js';
-import messageRouter from './routers/message.router.js';
 import { errorHandler, routeNotFound } from './middlewares/error.middleware.js';
 
 export function createApp(): Express {
@@ -33,7 +32,6 @@ export function createApp(): Express {
   app.use('/products', productsRouter);
   app.use('/cart', cartRouter);
   app.use('/orders', orderRouter);
-  app.use('/messages', messageRouter);
 
   app.use(routeNotFound);
   app.use(errorHandler);
