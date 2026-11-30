@@ -1,4 +1,4 @@
-.PHONY: help install dev prod dev-client dev-server prod-client prod-server seed test test-unit test-e2e typecheck build clean
+.PHONY: help install dev prod dev-client dev-server prod-client prod-server seed test test-unit test-e2e typecheck build firebase-login deploy clean
 
 help: ## Show available Make commands
 	@echo "KOVA E-Commerce — Available commands:"
@@ -53,6 +53,14 @@ typecheck: ## Run TypeScript checks across client and server
 build: ## Build production bundles for client and server
 	npm --prefix client run build
 	npm --prefix server run build
+
+firebase-login: ## Refresh Google OAuth login for Firebase CLI
+	./node_modules/.bin/firebase login --reauth
+
+deploy: ## Build frontend in production mode and deploy to Firebase Hosting
+	@grep -qE '^VITE_API_URL_PROD=https://' client/.env || (echo "\033[31mError: Set VITE_API_URL_PROD=https://<your-render-url> in client/.env before deploying.\033[0m" && exit 1)
+	npm --prefix client run build
+	./node_modules/.bin/firebase deploy --only hosting
 
 clean: ## Remove build and test artifacts
 	rm -rf client/dist server/dist client/playwright-report client/test-results

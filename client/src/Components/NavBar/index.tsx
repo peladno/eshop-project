@@ -4,10 +4,8 @@ import {
   ChevronDown,
   LogOut,
   Menu,
-  Moon,
   Package,
   ShieldCheck,
-  Sun,
   User as UserIcon,
   X,
 } from 'lucide-react';
@@ -16,7 +14,6 @@ import CartWidget from '../CartWidget';
 import SearchBar from '../SearchBar';
 import { useAuthStore } from '../../Store/useAuthStore';
 import { useCartStore } from '../../Store/useCartStore';
-import { useThemeStore } from '../../Store/useThemeStore';
 import { useNotificationStore } from '../../Store/useNotificationStore';
 
 export function NavBar() {
@@ -26,9 +23,6 @@ export function NavBar() {
   const token = useAuthStore((state) => state.token);
   const logout = useAuthStore((state) => state.logout);
   const resetCart = useCartStore((state) => state.resetCart);
-
-  const theme = useThemeStore((state) => state.theme);
-  const toggleTheme = useThemeStore((state) => state.toggleTheme);
   const notifySuccess = useNotificationStore((state) => state.notifySuccess);
 
   const [userMenuOpen, setUserMenuOpen] = useState(false);
@@ -105,24 +99,6 @@ export function NavBar() {
         </div>
 
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={
-              theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
-            }
-            title={
-              theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
-            }
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-hairline bg-surface text-muted transition-colors hover:bg-subtle hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent cursor-pointer"
-          >
-            {theme === 'dark' ? (
-              <Sun className="h-4 w-4" />
-            ) : (
-              <Moon className="h-4 w-4" />
-            )}
-          </button>
-
           <CartWidget />
 
           {isAuthenticated ? (

@@ -202,7 +202,7 @@ async function mountMockBackend(
 }
 
 test.describe('Client E2E: KOVA Storefront Browser Journeys', () => {
-  test('toggles Light/Dark mode across reloads, filters slash categories, and searches with "/" shortcut', async ({
+  test('filters slash categories and searches catalog with "/" shortcut', async ({
     page,
   }) => {
     await mountMockBackend(page);
@@ -214,12 +214,7 @@ test.describe('Client E2E: KOVA Storefront Browser Journeys', () => {
       })
     ).toBeVisible();
     await expect(page.getByText('Field Rangefinder Camera')).toBeVisible();
-
-    // Toggle Dark mode and confirm persistence after page reload
-    await page.getByRole('button', { name: /switch to dark mode/i }).click();
-    await expect(page.locator('html')).toHaveClass(/dark/);
-    await page.reload();
-    await expect(page.locator('html')).toHaveClass(/dark/);
+    await expect(page.locator('html')).not.toHaveClass(/dark/);
 
     // Filter by slash-containing category "Clothes/Shoes"
     await page.getByRole('button', { name: 'Clothes/Shoes' }).click();

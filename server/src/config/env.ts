@@ -6,28 +6,36 @@ const nodeEnv = process.env.NODE_ENV ?? 'development';
 const isProduction = nodeEnv === 'production';
 const isTest = nodeEnv === 'test';
 
-// Load `.env.<NODE_ENV>` first if present (e.g. `.env.production`), then fallback `.env`
 const modeEnvPath = path.resolve(process.cwd(), `.env.${nodeEnv}`);
 if (fs.existsSync(modeEnvPath)) {
   dotenv.config({ path: modeEnvPath });
 }
 dotenv.config();
 
-function resolveAllowedOrigins(): string | string[] | boolean {
-  const rawOrigin = isProduction
-    ? process.env.WEB_PROD || process.env.WEB
-    : process.env.WEB_DEV || process.env.WEB || 'http://localhost:5173';
+const DEFAULT_PROD_ORIGINS = [
+  'https://eshop-project-29f5e.web.app',
+  'https://eshop-project-29f5e.firebaseapp.com',
+];
 
-  if (!rawOrigin) {
-    return !isProduction;
-  }
+const DEFAULT_DEV_ORIGINS = [
+  'http://localhost:5173',
+  'http://localhost:4173',
+];
 
-  const origins = rawOrigin
+export function parseAllowedOrigins(
+  rawOrigin: string | undefined,
+  prodMode: boolean
+): string[] {
+  const configured = (rawOrigin ?? '')
     .split(',')
-    .map((item) => item.trim())
-    .filter(Boolean);
+    .map((item) => item.trim().replace(/\/+$/, ''))
+    .filter(
+      (item) =>
+        Boolean(item) && !item.includes('your-production-frontend.com')
+    );
 
-  return origins.length === 1 ? origins[0] : origins;
+  const defaults = prodMode ? DEFAULT_PROD_ORIGINS : DEFAULT_DEV_ORIGINS;
+  return [...new Set([...defaults, ...configured])];
 }
 
 const resolvedSecretKey =
@@ -44,7 +52,12 @@ export const env = {
   serverPublicUrl: isProduction
     ? process.env.SERVER_URL_PROD || ''
     : process.env.SERVER_URL_DEV || `http://localhost:${process.env.PORT ?? 8080}`,
-  webOrigin: resolveAllowedOrigins(),
+  webOrigin: parseAllowedOrigins(
+    isProduction
+      ? process.env.WEB_PROD || process.env.WEB
+      : process.env.WEB_DEV || process.env.WEB,
+    isProduction
+  ),
   supabaseUrl:
     process.env.SUPABASE_URL ||
     (isTest ? 'https://test-project.supabase.co' : ''),

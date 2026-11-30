@@ -1,7 +1,5 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 :root {
   --bg-canvas: #f6f7f9;
   --bg-surface: #ffffff;
@@ -13,19 +11,6 @@
   --accent-hover: #1e40af;
   --signal-ok: #15803d;
   --signal-danger: #b91c1c;
-}
-
-.dark {
-  --bg-canvas: #0d1015;
-  --bg-surface: #151a22;
-  --bg-subtle: #1e2530;
-  --ink-primary: #f1f4f9;
-  --ink-muted: #949eb2;
-  --border-hairline: #262f3d;
-  --accent-primary: #3b82f6;
-  --accent-hover: #2563eb;
-  --signal-ok: #22c55e;
-  --signal-danger: #ef4444;
 }
 
 @theme {
@@ -45,6 +30,7 @@
 
 @layer base {
   html {
+    color-scheme: light;
     background-color: var(--bg-canvas);
     color: var(--ink-primary);
     font-family: var(--font-sans);
@@ -100,19 +86,10 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.35) 50%,
+    rgba(255, 255, 255, 0.45) 50%,
     transparent 100%
   );
   animation: kova-shimmer 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-
-.dark .skeleton-shimmer::after {
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.06) 50%,
-    transparent 100%
-  );
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -2,7 +2,7 @@
 
 **KOVA** is a full-stack TypeScript e-commerce web application built around a clean separation between a modern React 19 storefront (`client/`) and an Express 5 MVC REST API (`server/`) backed by **Supabase Postgres**.
 
-Designed with a minimalist Nordic Industrial aesthetic (supporting both **Light** and **Dark** themes), KOVA covers the complete online retail lifecycle: multi-department product browsing, instant keyword search, persistent user authentication, relational shopping bags, order checkout with email notifications, and role-based inventory administration.
+Designed with a minimalist Nordic Industrial aesthetic, KOVA covers the complete online retail lifecycle: multi-department product browsing, instant keyword search, persistent user authentication, relational shopping bags, order checkout with email notifications, and role-based inventory administration.
 
 ---
 
@@ -12,8 +12,6 @@ Designed with a minimalist Nordic Industrial aesthetic (supporting both **Light*
   - Architectural product grid across 12 departments (`Electronics`, `Cameras`, `Laptops`, `Accessories`, `Headphones`, `Home`, `Outdoor`, `Sports`, `Books`, `Clothes/Shoes`, `Beauty/Health`, `Food`).
   - Instant keyword search (with `/` keyboard shortcut) and URL-synced category filters.
   - Custom layout-matched skeleton loaders and SVG spinners (zero external UI component libraries).
-- **Flicker-Free Light & Dark Mode**
-  - Semantic CSS design tokens in Tailwind CSS v4 paired with a pre-hydration theme script and persisted Zustand state.
 - **Authentication & User Accounts**
   - Stateless JWT + `bcryptjs` authentication with automatic Axios bearer-token injection.
   - Validated registration and sign-in forms (`react-hook-form` + `zod`), user profile view, and chronological order history.
@@ -50,7 +48,7 @@ ecommerce/
 │   └── src/
 │       ├── Components/              # Feature views (Catalog, Detail, Cart, Auth, Orders, Admin)
 │       ├── Shared/                  # Custom Tailwind UI primitives (Button, Modal, Loader, Toast)
-│       ├── Store/                   # Modular Zustand v5 stores (Auth, Cart, Products, Theme, Toast)
+│       ├── Store/                   # Modular Zustand v5 stores (Auth, Cart, Products, Toast)
 │       ├── Services/                # Axios instances with dynamic JWT interceptor + API client
 │       ├── types/                   # Shared frontend TypeScript interfaces
 │       ├── utils/                   # Route auth/role guards

@@ -5,7 +5,6 @@ import { useAuthStore } from '../../Store/useAuthStore';
 import { useCartStore } from '../../Store/useCartStore';
 import { useNotificationStore } from '../../Store/useNotificationStore';
 import { useProductsStore } from '../../Store/useProductsStore';
-import { useThemeStore } from '../../Store/useThemeStore';
 import type { Cart, Product, User } from '../../types';
 
 const mockUser: User = {
@@ -44,7 +43,6 @@ describe('Client Unit: Zustand Stores', () => {
   beforeEach(() => {
     vi.restoreAllMocks();
     localStorage.clear();
-    document.documentElement.classList.remove('dark');
     useAuthStore.setState({
       token: null,
       role: null,
@@ -54,19 +52,6 @@ describe('Client Unit: Zustand Stores', () => {
     useCartStore.getState().resetCart();
     useNotificationStore.setState({ toasts: [] });
     useProductsStore.setState({ items: [], loading: false, error: null });
-    useThemeStore.getState().setTheme('light');
-  });
-
-  it('useThemeStore toggles Light and Dark classes on document.documentElement', () => {
-    expect(document.documentElement.classList.contains('dark')).toBe(false);
-
-    useThemeStore.getState().toggleTheme();
-    expect(useThemeStore.getState().theme).toBe('dark');
-    expect(document.documentElement.classList.contains('dark')).toBe(true);
-
-    useThemeStore.getState().toggleTheme();
-    expect(useThemeStore.getState().theme).toBe('light');
-    expect(document.documentElement.classList.contains('dark')).toBe(false);
   });
 
   it('useNotificationStore adds toasts, caps queue at 4, and dismisses by id', () => {

@@ -102,8 +102,6 @@ export interface Order {
   products: OrderProductEntry[];
 }
 
-export type ThemeMode = 'light' | 'dark';
-
 export type ToastSeverity = 'success' | 'error' | 'info';
 
 export interface ToastItem {

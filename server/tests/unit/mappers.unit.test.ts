@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { parseAllowedOrigins } from '../../src/config/env.js';
 import {
   formatTimestamp,
   isValidUuid,
@@ -64,5 +65,15 @@ describe('Server Unit: mappers', () => {
     expect(product.price).toBe(185.5);
     expect(typeof product.price).toBe('number');
     expect(product.stock).toBe(22);
+  });
+
+  it('includes Firebase Hosting origins in production CORS and strips trailing slashes', () => {
+    const origins = parseAllowedOrigins(
+      'https://custom.domain.com/, https://eshop-project-29f5e.web.app/',
+      true
+    );
+    expect(origins).toContain('https://eshop-project-29f5e.web.app');
+    expect(origins).toContain('https://eshop-project-29f5e.firebaseapp.com');
+    expect(origins).toContain('https://custom.domain.com');
   });
 });
