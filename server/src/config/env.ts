@@ -39,7 +39,7 @@ export const env = {
   nodeEnv,
   isProduction,
   isTest,
-  host: process.env.HOST || (isProduction ? '0.0.0.0' : 'localhost'),
+  host: process.env.HOST || '0.0.0.0',
   port: Number(process.env.PORT ?? 8080),
   serverPublicUrl: isProduction
     ? process.env.SERVER_URL_PROD || ''

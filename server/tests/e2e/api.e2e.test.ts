@@ -216,6 +216,14 @@ describe('Server E2E: Full User, Admin, Cart & Order Lifecycle', () => {
   });
 
   it('executes complete admin inventory management + shopper signup, login, cart & order checkout', async () => {
+    // 0. Health check responds 200 to both GET / and HEAD / (Render probes)
+    const getRoot = await request(app).get('/');
+    expect(getRoot.status).toBe(200);
+    expect(getRoot.body.status).toBe('ok');
+
+    const headRoot = await request(app).head('/');
+    expect(headRoot.status).toBe(200);
+
     // 1. Register admin candidate & promote role in DB
     const adminSignup = await request(app).post('/signup').send({
       username: 'storeadmin',

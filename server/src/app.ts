@@ -28,6 +28,15 @@ export function createApp(): Express {
     next();
   });
 
+  // Root & health-check endpoints (handles GET and HEAD probes from Render/load balancers)
+  app.get(['/', '/health'], (_req, res) => {
+    res.status(200).json({
+      status: 'ok',
+      service: 'kova-server',
+      environment: env.nodeEnv,
+    });
+  });
+
   app.use('/', userRouter);
   app.use('/products', productsRouter);
   app.use('/cart', cartRouter);
