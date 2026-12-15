@@ -210,4 +210,4 @@ Legacy API reference: [Postman Documentation](https://documenter.getpostman.com/
 
 - **GitHub**: [Peladno](https://github.com/peladno)
 - **LinkedIn**: [Javier Perez](https://www.linkedin.com/in/javier-perez-u/)
-- **Portfolio**: [portfoliojavierperez.web.app](https://portfoliojavierperez.web.app/)
+- **Portfolio**: [jperez-u.progdev.workers.dev/](https://jperez-u.progdev.workers.dev/)
